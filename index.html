@@ -171,6 +171,38 @@
   .nav-cta::after{display:none}
   .nav-cta:hover{background:rgba(201,162,75,.14);box-shadow:inset 0 0 0 1px rgba(232,205,133,.25)}
 
+  /* LANGUAGE SWITCHER */
+  .lang-wrap{display:flex;align-items:center;gap:10px;margin-left:auto;margin-right:8px}
+  .lang-label{font-size:.56rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(246,241,228,.45);white-space:nowrap}
+  .lang-select{
+    appearance:none;-webkit-appearance:none;
+    padding:10px 38px 10px 14px;
+    font-family:'Manrope',sans-serif;font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold-2);background-color:rgba(201,162,75,.06);
+    border:1px solid rgba(201,162,75,.42);outline:none;cursor:pointer;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23e8cd85' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;
+    transition:border-color .35s,background-color .35s,box-shadow .35s;
+  }
+  .lang-select:hover,.lang-select:focus{border-color:rgba(232,205,133,.8);background-color:rgba(201,162,75,.12);box-shadow:0 0 0 3px rgba(201,162,75,.08)}
+  .lang-select option{background:#0d121a;color:#f6f1e4;padding:6px}
+  /* hide google translate default UI */
+  .goog-te-banner-frame,.goog-te-balloon-frame{display:none!important}
+  body{top:0!important;position:static!important}
+  .goog-te-gadget{font-size:0!important;color:transparent!important}
+  .goog-te-gadget span,.goog-logo-link,.goog-te-gadget img{display:none!important}
+  #google_translate_element{position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden}
+  .skiptranslate iframe{visibility:hidden!important;height:0!important}
+  html[dir="rtl"] body{direction:rtl}
+  html[dir="rtl"] .menu{direction:rtl}
+  html[dir="rtl"] .hero-kicker,html[dir="rtl"] .hero-lead,html[dir="rtl"] .slide-content{text-align:right}
+  html[dir="rtl"] .about-copy,html[dir="rtl"] .value,html[dir="rtl"] .contact-item{text-align:right}
+  html[dir="rtl"] .value{flex-direction:row-reverse}
+  html[dir="rtl"] .contact-item{flex-direction:row-reverse}
+  html[dir="rtl"] .footer-grid{text-align:right}
+  html[dir="rtl"] .slide-content::before{left:auto;right:-6%;background:radial-gradient(ellipse at 76% 50%,rgba(3,5,9,.52) 0%,rgba(3,5,9,.24) 46%,transparent 74%)}
+  html[dir="rtl"] .nav-inner{direction:rtl}
+
   /* HERO SLIDER */
   .hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;display:flex;align-items:center}
   .hero-slides{position:absolute;inset:0;z-index:1}
@@ -533,6 +565,7 @@
   /* RESPONSIVE */
   @media (max-width:1080px){
     .menu{display:none}
+    .lang-wrap{margin-left:auto;margin-right:0}
     .about-grid{gap:50px}
     .product{flex-basis:calc((100% - 24px)/2)}
     .vip-grid{grid-template-columns:repeat(2,1fr)}
@@ -567,6 +600,8 @@
   }
   @media (max-width:640px){
     .container{width:calc(100% - 36px)}
+    .lang-label{display:none}
+    .lang-select{padding:9px 32px 9px 10px;font-size:.58rem}
     section{padding:84px 0}
     .slide-content{padding:130px 0 150px}
     .hero-lead{font-size:.95rem}
@@ -630,6 +665,17 @@
         <span class="brand-sub" style="display:block">Products Trading L.L.C.</span>
       </span>
     </a>
+    <div class="lang-wrap" aria-label="Language">
+      <span class="lang-label">Language</span>
+      <select class="lang-select" id="langSelect">
+        <option value="en" selected>EN</option>
+        <option value="ar">AR</option>
+        <option value="tr">TR</option>
+        <option value="fr">FR</option>
+        <option value="ru">RU</option>
+        <option value="zh-CN">中文</option>
+      </select>
+    </div>
     <nav class="menu" aria-label="Primary">
       <a href="#about">The House</a>
       <a href="#services">Services</a>
@@ -1258,6 +1304,7 @@
       <div>© 2026 DEEP SUN OIL PRODUCTS TRADING L.L.C. <span class="sep">|</span> All Rights Reserved</div>
       <div>Refined Oil Products Trading <span class="sep">|</span> Offshore Crude Oil Trading</div>
     </div>
+    <div id="google_translate_element" aria-hidden="true"></div>
   </div>
 </footer>
 
@@ -1265,6 +1312,103 @@
   <svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </button>
 
+<script>
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({
+    pageLanguage: 'en',
+    includedLanguages: 'en,ar,tr,fr,ru,zh-CN',
+    autoDisplay: false
+  }, 'google_translate_element');
+}
+(function(){
+  function clearGoogTrans() {
+    var host = location.hostname;
+    var parts = host.split('.');
+    var domains = ['', host, '.' + host];
+    if (parts.length > 2) {
+      var root = '.' + parts.slice(-2).join('.');
+      domains.push(root);
+    }
+    domains.forEach(function(d){
+      var base = 'googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+      document.cookie = base;
+      if (d) document.cookie = base + ';domain=' + d;
+    });
+    // also clear the /en/en form
+    try { localStorage.removeItem('googtrans'); } catch(e) {}
+  }
+  function setGoogTrans(lang) {
+    var v = '/en/' + lang;
+    clearGoogTrans();
+    document.cookie = 'googtrans=' + v + ';path=/';
+    var host = location.hostname;
+    if (host && host.indexOf('.') !== -1) {
+      document.cookie = 'googtrans=' + v + ';path=/;domain=' + host;
+      document.cookie = 'googtrans=' + v + ';path=/;domain=.' + host;
+      var parts = host.split('.');
+      if (parts.length > 2) {
+        var root = '.' + parts.slice(-2).join('.');
+        document.cookie = 'googtrans=' + v + ';path=/;domain=' + root;
+      }
+    }
+  }
+  function applyDir(lang) {
+    var rtl = (lang === 'ar');
+    document.documentElement.setAttribute('dir', rtl ? 'rtl' : 'ltr');
+    document.documentElement.setAttribute('lang', lang || 'en');
+  }
+  function applyLang(lang) {
+    if (lang === 'en') {
+      clearGoogTrans();
+      applyDir('en');
+      var combo = document.querySelector('.goog-te-combo');
+      if (combo) {
+        combo.value = 'en';
+        combo.dispatchEvent(new Event('change'));
+      }
+      // if google already translated the DOM, a clean reload is the safest reset
+      if (document.documentElement.classList.contains('translated-ltr') ||
+          document.documentElement.classList.contains('translated-rtl') ||
+          document.querySelector('html.translated-ltr, html.translated-rtl') ||
+          window._gtActive) {
+        window._gtActive = false;
+        var clean = location.href.split('#')[0];
+        location.href = clean;
+        return;
+      }
+      return;
+    }
+    setGoogTrans(lang);
+    applyDir(lang);
+    window._gtActive = true;
+    var combo = document.querySelector('.goog-te-combo');
+    if (combo) {
+      combo.value = lang;
+      combo.dispatchEvent(new Event('change'));
+    } else {
+      // widget not ready yet or first load: reload so cookie is picked up
+      location.reload();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function(){
+    var sel = document.getElementById('langSelect');
+    if (!sel) return;
+    // restore selection from cookie
+    var m = document.cookie.match(/(?:^|;)\s*googtrans=\/en\/([^;]+)/);
+    var saved = (m && m[1]) ? decodeURIComponent(m[1]) : 'en';
+    if (saved && [].slice.call(sel.options).some(function(o){ return o.value === saved; })) {
+      sel.value = saved;
+      applyDir(saved);
+      window._gtActive = (saved !== 'en');
+    } else {
+      applyDir('en');
+    }
+    sel.addEventListener('change', function(){ applyLang(this.value); });
+  });
+})();
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 <script>
 (function(){
   "use strict";
