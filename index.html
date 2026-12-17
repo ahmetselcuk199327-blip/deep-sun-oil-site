@@ -220,6 +220,8 @@
   @keyframes kenburns{from{transform:scale(1.02)}to{transform:scale(1.14)}}
   .hero-grid{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(201,162,75,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,75,.14) 1px,transparent 1px);background-size:90px 90px;mask-image:radial-gradient(ellipse at 60% 45%,#000 20%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at 60% 45%,#000 20%,transparent 78%)}
   #dust{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .smoke-canvas{position:absolute;inset:0;z-index:2;pointer-events:none}
+  .smoke-canvas canvas{display:block;width:100%;height:100%}
 
   .slide-content{width:100%;padding:165px 0 170px;position:relative;z-index:1}
   .slide-content::before{
@@ -922,6 +924,7 @@
       <div class="about-visual reveal-left">
         <div class="about-frame">
           <img src="https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1400&q=80" alt="Refinery infrastructure at dusk" loading="lazy">
+          <div class="smoke-canvas" aria-hidden="true"><canvas id="smoke"></canvas></div>
           <span class="photo-cap">Refined Energy · Global Markets</span>
         </div>
         <div class="about-float">
@@ -1693,6 +1696,77 @@ function googleTranslateElementInit() {
       rt = setTimeout(function(){ resize(); seed(); }, 180);
     });
   }
+
+  /* ---------- SMOKE ---------- */
+  var smokecvs = document.getElementById('smoke');
+  if (smokecvs && smokecvs.getContext && !reduceMotion) {
+    var sctx = smokecvs.getContext('2d');
+    var sdpr = Math.min(window.devicePixelRatio || 1, 2);
+    var sW = 0, sH = 0, smokes = [];
+    // chimney source points (x, y) relative to image; tweaked for the Unsplash refinery image
+    var chimneys = [[0.236,0.44],[0.262,0.41],[0.29,0.455],[0.32,0.425],[0.35,0.47]];
+
+    var sresize = function(){
+      var rect = smokecvs.parentElement.getBoundingClientRect();
+      sW = rect.width; sH = rect.height;
+      smokecvs.width = sW * sdpr; smokecvs.height = sH * sdpr;
+      smokecvs.style.width = sW + 'px'; smokecvs.style.height = sH + 'px';
+      sctx.setTransform(sdpr, 0, 0, sdpr, 0, 0);
+    };
+    var sseed = function(){
+      smokes = [];
+      chimneys.forEach(function(c){
+        smokes.push({
+          cx: c[0] * sW,
+          cy: c[1] * sH,
+          life: Math.random() * 60 + 40,
+          max: 100,
+          x: c[0] * sW,
+          y: c[1] * sH,
+          r: Math.random() * 1.2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.5,
+          vy: -(Math.random() * 1.2 + 0.8),
+          a: Math.random() * 0.25 + 0.1,
+          grew: 0
+        });
+      });
+    };
+    var sframe = function(){
+      sctx.clearRect(0, 0, sW, sH);
+      smokes.forEach(function(sm){
+        sm.life--;
+        sm.x += sm.vx + Math.sin(Date.now()/1200 + sm.cx) * 0.35;
+        sm.y += sm.vy;
+        sm.r += 0.16;
+        sm.a *= 0.985;
+        if (sm.life <= 0 || sm.a <= 0.02) {
+          sm.life = Math.random() * 60 + 40;
+          sm.x = sm.cx; sm.y = sm.cy;
+          sm.r = Math.random() * 1.2 + 0.6;
+          sm.vx = (Math.random() - 0.5) * 0.5;
+          sm.vy = -(Math.random() * 1.2 + 0.8);
+          sm.a = Math.random() * 0.25 + 0.1;
+          sm.grew = 0;
+        }
+        var alpha = Math.min(sm.a, 0.45);
+        var grad = sctx.createRadialGradient(sm.x, sm.y, 0, sm.x, sm.y, sm.r * 3.5);
+        grad.addColorStop(0, 'rgba(160,150,130,' + alpha.toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(160,150,130,0)');
+        sctx.fillStyle = grad;
+        sctx.beginPath();
+        sctx.arc(sm.x, sm.y, sm.r * 3.5, 0, Math.PI * 2);
+        sctx.fill();
+      });
+      requestAnimationFrame(sframe);
+    };
+    sresize(); sseed(); sframe();
+    var srt;
+    window.addEventListener('resize', function(){
+      clearTimeout(srt);
+      srt = setTimeout(function(){ sresize(); sseed(); }, 180);
+    });
+  }
+
 })();
 </script>
 </body>
