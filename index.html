@@ -604,6 +604,23 @@
   #toTop:hover{background:rgba(201,162,75,.16)}
   #toTop svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
 
+  /* PROFESSIONAL EFFECTS */
+  #scrollProgress{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--gold-deep),var(--gold-3),var(--gold));box-shadow:0 0 14px rgba(232,205,133,.65)}
+  #cursorGlow{
+    position:fixed;top:0;left:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:1;pointer-events:none;
+    background:radial-gradient(circle,rgba(232,205,133,.10),rgba(201,162,75,.05) 42%,transparent 68%);
+    mix-blend-mode:screen;opacity:0;transition:opacity .6s;
+  }
+  #cursorGlow.on{opacity:1}
+  .grain{
+    position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  }
+  .magnetic{transition:transform .28s var(--ease)!important;will-change:transform}
+  .tilt{transform-style:preserve-3d;will-change:transform}
+  a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid rgba(232,205,133,.75);outline-offset:3px}
+  @media (hover:none),(pointer:coarse){#cursorGlow{display:none}}
+
   /* RESPONSIVE */
   @media (max-width:1080px){
     .menu{display:none}
@@ -691,6 +708,10 @@
 </style>
 </head>
 <body>
+
+<div id="scrollProgress" aria-hidden="true"></div>
+<div id="cursorGlow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
 
 <div id="preloader">
   <div class="pre-inner">
@@ -1951,6 +1972,79 @@ function googleTranslateElementInit() {
     }
     clearTimeout(pSafety);
     pSafety = setTimeout(function(){ setPromoAnim(promoSlides[pIndex], 'none'); }, 1900);
+  }
+
+  /* ---------- PROFESSIONAL EFFECTS ---------- */
+  var finePointer = window.matchMedia && window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  /* scroll progress bar */
+  var progressBar = document.getElementById('scrollProgress');
+  if (progressBar) {
+    var setProgress = function(){
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = h > 0 ? (window.scrollY / h) * 100 : 0;
+      progressBar.style.width = pct.toFixed(2) + '%';
+    };
+    window.addEventListener('scroll', setProgress, { passive: true });
+    window.addEventListener('resize', setProgress);
+    setProgress();
+  }
+
+  if (!reduceMotion && finePointer) {
+    /* cursor glow (lerped) */
+    var glow = document.getElementById('cursorGlow');
+    if (glow) {
+      var gx = innerWidth / 2, gy = innerHeight / 3, tx = gx, ty = gy;
+      window.addEventListener('mousemove', function(e){
+        tx = e.clientX; ty = e.clientY;
+        glow.classList.add('on');
+      }, { passive: true });
+      (function glowLoop(){
+        gx += (tx - gx) * 0.08;
+        gy += (ty - gy) * 0.08;
+        glow.style.transform = 'translate(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px)';
+        requestAnimationFrame(glowLoop);
+      })();
+    }
+
+    /* magnetic buttons */
+    document.querySelectorAll('.btn-gold, .btn-ghost, .nav-cta').forEach(function(el){
+      el.classList.add('magnetic');
+      el.addEventListener('mousemove', function(e){
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - r.left - r.width / 2);
+        var y = (e.clientY - r.top - r.height / 2);
+        el.style.transform = 'translate(' + (x * 0.22).toFixed(1) + 'px,' + (y * 0.28 - 2).toFixed(1) + 'px)';
+      });
+      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+    });
+
+    /* subtle 3D tilt on cards */
+    document.querySelectorAll('.vip-card, .service-card, .product').forEach(function(el){
+      el.classList.add('tilt');
+      el.addEventListener('mousemove', function(e){
+        var r = el.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = 'translateY(-6px) perspective(900px) rotateX(' + (-py * 5).toFixed(2) + 'deg) rotateY(' + (px * 6).toFixed(2) + 'deg)';
+      });
+      el.addEventListener('mouseleave', function(){ el.style.transform = ''; });
+    });
+
+    /* hero mouse parallax (content only, very subtle) */
+    var heroEl = document.querySelector('.hero');
+    if (heroEl) {
+      heroEl.addEventListener('mousemove', function(e){
+        var nx = e.clientX / window.innerWidth - 0.5;
+        var ny = e.clientY / window.innerHeight - 0.5;
+        var content = heroEl.querySelector('.slide.active .slide-content');
+        if (content) content.style.transform = 'translate3d(' + (nx * -14).toFixed(1) + 'px,' + (ny * -10).toFixed(1) + 'px,0)';
+      });
+      heroEl.addEventListener('mouseleave', function(){
+        var content = heroEl.querySelector('.slide.active .slide-content');
+        if (content) content.style.transform = '';
+      });
+    }
   }
 
 })();
