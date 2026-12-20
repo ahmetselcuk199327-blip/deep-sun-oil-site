@@ -33,7 +33,7 @@
     --slide-dur:7s;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:hidden}
   body{font-family:'Manrope',sans-serif;background:var(--ink);color:var(--cream);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   ::selection{background:var(--gold);color:#100c04}
   ::-webkit-scrollbar{width:10px}
@@ -278,7 +278,7 @@
   .hero-arrow svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
 
   /* TICKER */
-  .ticker{border-block:1px solid rgba(201,162,75,.16);background:#070a0f;overflow:hidden;padding:20px 0;position:relative}
+  .ticker{border-block:1px solid rgba(201,162,75,.16);background:#070a0f;overflow:hidden;contain:paint;padding:20px 0;position:relative}
   .ticker::before,.ticker::after{content:"";position:absolute;top:0;bottom:0;width:140px;z-index:2;pointer-events:none}
   .ticker::before{left:0;background:linear-gradient(90deg,#070a0f,transparent)}
   .ticker::after{right:0;background:linear-gradient(-90deg,#070a0f,transparent)}
@@ -621,6 +621,27 @@
   a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid rgba(232,205,133,.75);outline-offset:3px}
   @media (hover:none),(pointer:coarse){#cursorGlow{display:none}}
 
+  /* MOBILE MENU + BURGER */
+  .burger{display:none;width:46px;height:46px;flex:0 0 46px;margin-left:10px;border:1px solid rgba(201,162,75,.45);background:rgba(201,162,75,.05);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0}
+  .burger span{display:block;width:20px;height:2px;background:var(--gold-2);transition:transform .4s var(--ease),opacity .3s}
+  .burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .mm-backdrop{position:fixed;inset:0;z-index:140;background:rgba(3,5,9,.66);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+  .mm-backdrop.show{opacity:1;visibility:visible}
+  .mobile-menu{position:fixed;top:0;right:0;height:100dvh;width:min(330px,88vw);z-index:150;background:linear-gradient(180deg,#0c1119,#070a10);border-left:1px solid rgba(201,162,75,.35);box-shadow:-30px 0 60px rgba(0,0,0,.55);transform:translateX(105%);visibility:hidden;transition:transform .55s var(--ease),visibility 0s linear .55s;display:flex;flex-direction:column;padding:24px 26px 30px}
+  .mobile-menu.open{transform:none;visibility:visible;transition:transform .55s var(--ease)}
+  .mm-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:12px}
+  .mm-head .mm-brand{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.08em}
+  .mm-head .mm-brand b{color:var(--gold-2);font-weight:600}
+  .mm-close{width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,162,75,.45);background:none;color:var(--gold-2);display:grid;place-items:center;cursor:pointer}
+  .mm-close svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .mobile-menu nav{display:grid}
+  .mobile-menu nav a{padding:16px 4px;font-size:.78rem;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:rgba(246,241,228,.85);border-bottom:1px solid rgba(255,255,255,.05)}
+  .mobile-menu nav a:active{color:var(--gold-2)}
+  .mobile-menu nav a.mm-cta{margin-top:20px;text-align:center;border:1px solid rgba(201,162,75,.6);color:var(--gold-2);background:rgba(201,162,75,.08)}
+  .mm-foot{margin-top:auto;padding-top:22px;text-align:center;font-size:.58rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted-2)}
+
   /* RESPONSIVE */
   @media (max-width:1080px){
     .menu{display:none}
@@ -700,6 +721,37 @@
     .liquid-edge{height:38px}
     .sun-rays{opacity:.55}
   }
+  @media (max-width:1080px){
+    .burger{display:flex}
+  }
+  @media (max-width:640px){
+    .container{width:calc(100% - 32px)}
+    .nav{padding:18px 0}
+    .nav.scrolled{padding:12px 0}
+    .brand-name{font-size:1.02rem}
+    .brand-sub{font-size:.5rem;letter-spacing:.2em}
+    .lang-select{padding:11px 32px 11px 12px;font-size:.62rem;min-height:42px}
+    .nav-inner{gap:12px}
+    .hero h1{font-size:clamp(1.95rem,9vw,2.6rem)}
+    .section-title{font-size:1.7rem}
+    .promo-arrow{width:46px;height:46px}
+    .btn{padding:16px 26px}
+    .hero-actions .btn{flex:1 1 150px}
+    .vip-badge{font-size:.54rem;letter-spacing:.22em;padding:9px 16px}
+    .eyebrow{font-size:.62rem;letter-spacing:.28em}
+  }
+  @media (max-width:420px){
+    .brand-sub{display:none}
+    .emblem{width:38px;height:38px;flex-basis:38px}
+    .brand{gap:8px}
+    .brand-name{font-size:.92rem;letter-spacing:.04em;white-space:nowrap}
+    .burger{width:42px;height:42px;flex-basis:42px;margin-left:6px}
+    .lang-select{padding:10px 24px 10px 9px;min-height:42px}
+    .nav-inner{gap:8px}
+    .hero-lead{font-size:.9rem}
+    .stat .num{font-size:1.8rem}
+    .quote blockquote{font-size:1.45rem}
+  }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
     .js .reveal,.js .reveal-left,.js .reveal-right{opacity:1;transform:none}
@@ -747,6 +799,7 @@
         <option value="zh-CN">中文</option>
       </select>
     </div>
+    <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
     <nav class="menu" aria-label="Primary">
       <a href="#about">The House</a>
       <a href="#services">Services</a>
@@ -757,6 +810,23 @@
     </nav>
   </div>
 </header>
+
+<div class="mm-backdrop" id="mmBackdrop"></div>
+<aside class="mobile-menu" id="mobileMenu" aria-hidden="true" aria-label="Mobile navigation">
+  <div class="mm-head">
+    <span class="mm-brand">DEEP <b>SUN</b> OIL</span>
+    <button class="mm-close" id="mmClose" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav>
+    <a href="#about">The House</a>
+    <a href="#services">Services</a>
+    <a href="#products">Portfolio</a>
+    <a href="#world">Our World</a>
+    <a href="#vip">VIP</a>
+    <a href="#contact" class="mm-cta">VIP Desk</a>
+  </nav>
+  <div class="mm-foot">Dubai · Doha · Riyadh · Gulf</div>
+</aside>
 
 <div class="maker" aria-label="Website designed by HANSOFT Design Studio">
   <span class="maker-mark">H</span>
@@ -2045,6 +2115,30 @@ function googleTranslateElementInit() {
         if (content) content.style.transform = '';
       });
     }
+  }
+
+  /* ---------- MOBILE MENU ---------- */
+  var burgerBtn = document.getElementById('burgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var mmBackdrop = document.getElementById('mmBackdrop');
+  var mmClose = document.getElementById('mmClose');
+  if (burgerBtn && mobileMenu) {
+    var mmOpen = false;
+    var setMM = function(open){
+      mmOpen = open;
+      mobileMenu.classList.toggle('open', open);
+      if (mmBackdrop) mmBackdrop.classList.toggle('show', open);
+      burgerBtn.classList.toggle('open', open);
+      burgerBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      mobileMenu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    burgerBtn.addEventListener('click', function(){ setMM(!mmOpen); });
+    if (mmClose) mmClose.addEventListener('click', function(){ setMM(false); });
+    if (mmBackdrop) mmBackdrop.addEventListener('click', function(){ setMM(false); });
+    mobileMenu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setMM(false); }); });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && mmOpen) setMM(false); });
+    window.addEventListener('resize', function(){ if (window.innerWidth > 1080 && mmOpen) setMM(false); });
   }
 
 })();
