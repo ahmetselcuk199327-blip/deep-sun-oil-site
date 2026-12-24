@@ -345,7 +345,7 @@
   .about-frame{position:relative;padding:20px}
   .about-frame::before{content:"";position:absolute;inset:0;border:1px solid rgba(201,162,75,.32)}
   .about-frame::after{content:"";position:absolute;inset:9px;border:1px solid rgba(201,162,75,.1);pointer-events:none}
-  .about-frame img{width:100%;height:540px;object-fit:cover;filter:saturate(1.04) contrast(1.02) brightness(1)}
+  .about-frame img{width:100%;height:540px;object-fit:cover;filter:saturate(1.04) contrast(1.02) brightness(1);animation:livingZoom 17s ease-in-out infinite alternate;transform-origin:50% 40%;will-change:transform}
   .about-frame .photo-cap{position:absolute;left:36px;bottom:36px;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(246,241,228,.6)}
   .about-float{position:absolute;right:-26px;bottom:60px;z-index:2;padding:30px 38px;background:linear-gradient(145deg,#131b28,#0a0f17);border:1px solid rgba(201,162,75,.32);box-shadow:0 30px 70px rgba(0,0,0,.55)}
   .about-float .val{font-family:'Cinzel',serif;font-size:1.9rem;color:var(--gold-2);line-height:1.1}
@@ -434,7 +434,7 @@
   .world-viewport{overflow:hidden;position:relative;aspect-ratio:21/9;background:#0a0e15}
   .world-track{display:flex;height:100%;transition:transform 1.1s var(--ease)}
   .world-slide{flex:0 0 100%;position:relative;height:100%;overflow:hidden}
-  .world-slide img{width:100%;height:100%;object-fit:cover;filter:saturate(1.04) brightness(1) contrast(1.02);display:block}
+  .world-slide img{width:100%;height:100%;object-fit:cover;filter:saturate(1.04) brightness(1) contrast(1.02);display:block;animation:livingZoom 15s ease-in-out infinite alternate;transform-origin:50% 50%;will-change:transform}
   .world-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.05) 30%,rgba(5,7,11,.38) 70%,rgba(5,7,11,.80) 100%)}
   .world-cap{position:absolute;left:44px;bottom:36px;z-index:2;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
   .world-cap .k{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:#ffe6a6;text-shadow:0 0 14px rgba(255,215,106,.45),0 2px 10px rgba(0,0,0,.85)}
@@ -540,9 +540,11 @@
   .promo-viewport{position:relative;aspect-ratio:16/6.4;min-height:380px;overflow:hidden}
   .promo-slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none;display:flex;align-items:center}
   .promo-slide.active{opacity:1;pointer-events:auto}
-  .promo-bg{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;display:block;filter:saturate(1.04) brightness(1) contrast(1.02);pointer-events:none;user-select:none}
+  .promo-bg{position:absolute;inset:-2%;width:104%;height:104%;object-fit:cover;display:block;filter:saturate(1.04) brightness(1) contrast(1.02);pointer-events:none;user-select:none;animation:livingZoom 12s ease-in-out infinite alternate;transform-origin:50% 45%;will-change:transform}
   .promo-stage::after,.world-stage::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(112deg,transparent 38%,rgba(255,236,180,.14) 50%,transparent 62%);background-size:250% 100%;background-repeat:no-repeat;animation:sheenSweep 8.5s ease-in-out infinite}
   @keyframes sheenSweep{0%{background-position:180% 0}55%,100%{background-position:-90% 0}}
+  @keyframes livingZoom{from{transform:scale(1.02)}to{transform:scale(1.09)}}
+  @keyframes bandDrift{from{transform:scale(1.02)}to{transform:scale(1.08)}}
   .promo-veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,6,10,.84) 0%,rgba(4,6,10,.64) 42%,rgba(4,6,10,.32) 70%,rgba(4,6,10,.60) 100%),linear-gradient(180deg,rgba(4,6,10,.28),transparent 30%,transparent 65%,rgba(4,6,10,.66))}
   .promo-content{position:relative;z-index:2;width:100%;padding:54px 64px}
   .promo-kicker{display:inline-flex;align-items:center;gap:14px;font-size:.66rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:#ffe6a6;text-shadow:0 2px 12px rgba(0,0,0,.7);margin-bottom:22px}
@@ -589,7 +591,7 @@
   .product .p-icon svg{width:24px;height:24px;stroke:var(--gold-2);fill:none;stroke-width:1.4;transform:rotate(-45deg)}
   .product:hover .p-icon{background:rgba(201,162,75,.14);border-color:rgba(232,205,133,.65);box-shadow:0 0 22px rgba(201,162,75,.25)}
   .band{position:relative;padding:150px 0;overflow:hidden}
-  .band-media{position:absolute;left:0;right:0;top:-14%;height:128%;z-index:0}
+  .band-media{position:absolute;left:0;right:0;top:-14%;height:128%;z-index:0;animation:bandDrift 18s ease-in-out infinite alternate;transform-origin:50% 50%;will-change:transform}
   .band-media img{width:100%;height:100%;object-fit:cover;filter:saturate(1.04) brightness(1) contrast(1.02);will-change:transform}
   .band::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,#05070b 0%,rgba(5,7,11,.16) 22%,rgba(5,7,11,.16) 78%,#05070b 100%),radial-gradient(ellipse 60% 80% at 50% 50%,transparent 30%,rgba(5,7,11,.30) 100%)}
   .band-inner{position:relative;z-index:2}
@@ -1115,7 +1117,7 @@
         <div class="promo-progress" aria-hidden="true"><i></i></div>
         <div class="promo-viewport">
           <article class="promo-slide active" aria-label="Promo slide 1">
-            <img class="promo-bg" src="images/anim-promo-1.webp" alt="Oil refinery by the fjord in golden morning fog" loading="lazy" decoding="async">
+            <img class="promo-bg" src="images/hq-promo-1.jpg" alt="Oil refinery by the fjord in golden morning fog" loading="lazy">
             <div class="promo-veil" aria-hidden="true"></div>
             <div class="promo-content">
               <div class="promo-kicker ps-anim p1"><span class="dash"></span>Refined Oil Products</div>
@@ -1126,7 +1128,7 @@
           </article>
 
           <article class="promo-slide" aria-label="Promo slide 2">
-            <img class="promo-bg" src="images/anim-promo-2.webp" alt="Crude oil tanker berthed at a refinery jetty" loading="lazy" decoding="async">
+            <img class="promo-bg" src="images/hq-promo-2.jpg" alt="Crude oil tanker berthed at a refinery jetty" loading="lazy">
             <div class="promo-veil" aria-hidden="true"></div>
             <div class="promo-content">
               <div class="promo-kicker ps-anim p1"><span class="dash"></span>Offshore Crude Oil</div>
@@ -1137,7 +1139,7 @@
           </article>
 
           <article class="promo-slide" aria-label="Promo slide 3">
-            <img class="promo-bg" src="images/anim-promo-3.webp" alt="Dubai Creek Harbour skyline at golden hour" loading="lazy" decoding="async">
+            <img class="promo-bg" src="images/hq-promo-3.jpg" alt="Dubai Creek Harbour skyline at golden hour" loading="lazy">
             <div class="promo-veil" aria-hidden="true"></div>
             <div class="promo-content">
               <div class="promo-kicker ps-anim p1"><span class="dash"></span>VIP Concierge · 24/7</div>
@@ -1171,7 +1173,7 @@
     <div class="container about-grid">
       <div class="about-visual reveal-left">
         <div class="about-frame">
-          <img src="images/anim-about.webp" alt="Oil refinery processing units in bright daylight" loading="lazy" decoding="async">
+          <img src="images/hq-about.jpg" alt="Oil refinery processing units in bright daylight" loading="lazy">
           <div class="smoke-canvas" aria-hidden="true"><canvas id="smoke"></canvas></div>
           <span class="photo-cap">Refined Energy · Global Markets</span>
         </div>
@@ -1337,7 +1339,7 @@
 
   <!-- IMAGE BAND -->
   <section class="band" aria-label="Featured visual">
-    <div class="band-media" aria-hidden="true"><img src="images/anim-band.webp" alt="" loading="lazy" decoding="async"></div>
+    <div class="band-media" aria-hidden="true"><img src="images/hq-band.jpg" alt="" loading="lazy"></div>
     <div class="container band-inner center reveal">
       <div class="eyebrow center">Dubai · Doha · Riyadh</div>
       <h2 class="band-title">From the Heart of the Gulf,<br><span class="gold-text">to the Markets of the World.</span></h2>
@@ -1360,28 +1362,28 @@
         <div class="world-viewport">
           <div class="world-track" id="worldTrack">
             <figure class="world-slide active">
-              <img src="images/anim-world-1.webp" alt="Dubai skyline at golden sunset" loading="lazy" decoding="async">
+              <img src="images/hq-world-1.jpg" alt="Dubai skyline at golden sunset" loading="lazy">
               <figcaption class="world-cap">
                 <span class="k">01 — Dubai</span>
                 <span class="t">The City of Trade</span>
               </figcaption>
             </figure>
             <figure class="world-slide">
-              <img src="images/anim-world-2.webp" alt="Dubai skyline at sunset" loading="lazy" decoding="async">
+              <img src="images/hq-world-2.jpg" alt="Dubai skyline at sunset" loading="lazy">
               <figcaption class="world-cap">
                 <span class="k">02 — United Arab Emirates</span>
                 <span class="t">A Global Crossroads</span>
               </figcaption>
             </figure>
             <figure class="world-slide">
-              <img src="images/anim-world-3.webp" alt="Oil products tanker at a refinery jetty" loading="lazy" decoding="async">
+              <img src="images/hq-world-3.jpg" alt="Oil products tanker at a refinery jetty" loading="lazy">
               <figcaption class="world-cap">
                 <span class="k">03 — Refined Products</span>
                 <span class="t">Precision at Scale</span>
               </figcaption>
             </figure>
             <figure class="world-slide">
-              <img src="images/anim-world-4.webp" alt="Offshore oil platform at golden light" loading="lazy" decoding="async">
+              <img src="images/hq-world-4.jpg" alt="Offshore oil platform at golden light" loading="lazy">
               <figcaption class="world-cap">
                 <span class="k">04 — Global Reach</span>
                 <span class="t">From Refinery to Market</span>
