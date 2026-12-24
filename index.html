@@ -798,6 +798,52 @@
     .slide::before{font-size:clamp(120px,34vw,200px);opacity:.75}
     .ornament{padding:6px 20px}
   }
+  /* PRODUCT "DETAILS" HINT */
+  .product{cursor:pointer}
+  .product:focus-visible{outline:2px solid rgba(232,205,133,.75);outline-offset:4px}
+  .product .p-more{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:.56rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2);opacity:.72;transition:opacity .4s}
+  .product:hover .p-more,.product:focus-visible .p-more{opacity:1}
+  .product .p-more .arrow{transition:transform .4s var(--ease)}
+  .product:hover .p-more .arrow{transform:translateX(6px)}
+
+  /* TOPIC INFO MODAL */
+  .info-modal{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;padding:24px;visibility:hidden;opacity:0;transition:opacity .4s var(--ease),visibility 0s linear .4s}
+  .info-modal.open{visibility:visible;opacity:1;transition:opacity .4s var(--ease)}
+  .im-backdrop{position:absolute;inset:0;background:rgba(3,5,9,.8);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .im-panel{position:relative;width:min(780px,100%);max-height:86vh;display:flex;flex-direction:column;background:linear-gradient(170deg,#131b28 0%,#0a0f17 55%,#070a10 100%);border:1px solid rgba(201,162,75,.42);box-shadow:0 40px 120px rgba(0,0,0,.72),inset 0 0 0 1px rgba(201,162,75,.06);transform:translateY(26px) scale(.97);transition:transform .5s var(--ease);overflow:hidden}
+  .info-modal.open .im-panel{transform:none}
+  .im-panel::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;z-index:2;background:linear-gradient(90deg,transparent,var(--gold-3),var(--gold),transparent);pointer-events:none}
+  .im-panel::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 45% at 50% 0%,rgba(201,162,75,.13),transparent 70%);pointer-events:none}
+  .im-corner{position:absolute;width:22px;height:22px;border-color:rgba(232,205,133,.7);border-style:solid;pointer-events:none;z-index:2}
+  .im-corner.tl{top:12px;left:12px;border-width:1px 0 0 1px}
+  .im-corner.br{bottom:12px;right:12px;border-width:0 1px 1px 0}
+  .im-scroll{position:relative;z-index:1;overflow-y:auto;overscroll-behavior:contain;padding:54px 56px 40px;scrollbar-width:thin;scrollbar-color:rgba(201,162,75,.45) transparent}
+  .im-scroll::-webkit-scrollbar{width:5px}
+  .im-scroll::-webkit-scrollbar-thumb{background:rgba(201,162,75,.4)}
+  .im-close{position:absolute;top:16px;right:16px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(201,162,75,.42);background:rgba(5,7,11,.65);color:var(--gold-2);display:grid;place-items:center;cursor:pointer;transition:background .35s,transform .45s var(--ease)}
+  .im-close:hover{background:rgba(201,162,75,.18);transform:rotate(90deg)}
+  .im-close svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
+  .im-kicker{display:flex;align-items:center;gap:14px;font-size:.6rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-2);margin-bottom:18px}
+  .im-kicker i{width:36px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);flex:0 0 36px}
+  .im-title{font-family:'Cinzel',serif;font-size:clamp(1.5rem,3.2vw,2.05rem);font-weight:500;line-height:1.2;margin:0 0 10px;color:#fbf7ec;letter-spacing:.01em}
+  .im-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--gold-deep);margin-bottom:20px}
+  .im-lead{font-size:.96rem;line-height:1.75;color:rgba(246,241,228,.86);font-weight:300;margin:0 0 26px;max-width:62ch}
+  .im-points{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+  .im-point{padding:16px 18px;border:1px solid rgba(201,162,75,.16);background:linear-gradient(160deg,rgba(201,162,75,.07),rgba(255,255,255,.015))}
+  .im-point b{display:block;font-size:.56rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);margin-bottom:7px}
+  .im-point span{display:block;font-size:.84rem;line-height:1.62;color:var(--muted);font-weight:300}
+  .im-note{margin:0 0 24px;padding:12px 16px;border-left:2px solid rgba(201,162,75,.55);background:rgba(201,162,75,.05);font-size:.76rem;line-height:1.6;color:rgba(246,241,228,.62);font-weight:300}
+  .im-actions{display:flex;flex-wrap:wrap;gap:14px}
+  .im-foot{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.07);font-size:.55rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(246,241,228,.36);text-align:center}
+  @media (max-width:640px){
+    .info-modal{padding:10px;align-items:flex-end}
+    .im-panel{width:100%;max-height:90vh;max-height:90dvh}
+    .im-scroll{padding:46px 22px 28px}
+    .im-points{grid-template-columns:1fr;gap:10px}
+    .im-actions .btn{flex:1 1 100%}
+    .im-close{top:10px;right:10px;width:40px;height:40px}
+    .im-title{padding-right:38px}
+  }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
     .js .reveal,.js .reveal-left,.js .reveal-right{opacity:1;transform:none}
@@ -908,7 +954,7 @@
             <p class="hero-lead anim a3">From aviation fuel to ultra-low sulphur diesel — a curated portfolio of refined grades, sourced through a trusted global network and delivered with commercial precision.</p>
             <div class="hero-actions anim a4">
               <a href="#products" class="btn btn-gold">View Portfolio</a>
-              <a href="#contact" class="btn btn-ghost">Request Details</a>
+              <a href="#contact" class="btn btn-ghost" data-info="refined">Request Details</a>
             </div>
           </div>
         </div>
@@ -1233,7 +1279,7 @@
           </div>
           <h3>Refined Oil<br>Products Trading</h3>
           <p>We source and trade premium refined oil products through a reliable global network — ensuring quality, consistency, and seamless commercial execution for our distinguished partners.</p>
-          <a href="#contact" class="service-more">Request Details <span class="arrow">→</span></a>
+          <a href="#contact" class="service-more" data-info="refined">Request Details <span class="arrow">→</span></a>
         </article>
 
         <article class="service-card reveal d2">
@@ -1243,7 +1289,7 @@
           </div>
           <h3>Offshore Crude<br>Oil Trading</h3>
           <p>Our offshore crude oil operations are managed with strategic precision — connecting international supply and demand through trusted channels and deep market knowledge.</p>
-          <a href="#contact" class="service-more">Request Details <span class="arrow">→</span></a>
+          <a href="#contact" class="service-more" data-info="offshore">Request Details <span class="arrow">→</span></a>
         </article>
       </div>
     </div>
@@ -1265,69 +1311,77 @@
           <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
         <div class="p-track" id="pTrack">
-          <article class="product">
+          <article class="product" data-info="jet" role="button" tabindex="0" aria-label="JET A-1 — view details">
             <span class="wm">01</span>
             <span class="tag">Aviation</span>
             <div class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></div>
             <h4>JET A-1</h4>
             <div class="spec">Aviation Turbine Fuel</div>
             <div class="line"></div>
+            <div class="p-more">Details <span class="arrow">→</span></div>
           </article>
-          <article class="product">
+          <article class="product" data-info="en590" role="button" tabindex="0" aria-label="EN590 10PPM — view details">
             <span class="wm">02</span>
             <span class="tag">Diesel</span>
             <div class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8C12 2.8 5.6 10.2 5.6 14.6a6.4 6.4 0 1 0 12.8 0C18.4 10.2 12 2.8 12 2.8Z"/><path d="M9.1 15.3a2.9 2.9 0 0 0 2.9 2.9"/></svg></div>
             <h4>EN590 10PPM</h4>
             <div class="spec">Ultra-Low Sulphur Diesel</div>
             <div class="line"></div>
+            <div class="p-more">Details <span class="arrow">→</span></div>
           </article>
-          <article class="product">
+          <article class="product" data-info="d6" role="button" tabindex="0" aria-label="D6 VIRGIN — view details">
             <span class="wm">03</span>
             <span class="tag">Fuel Oil</span>
             <div class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-2.5-5.5C15 8 13 6.5 13 3c-3 2-5 4.5-5 7-1-.5-1.7-1.3-2-2.5C5.4 9 5 10.6 5 12a7 7 0 0 0 7 10Z"/></svg></div>
             <h4>D6 VIRGIN</h4>
             <div class="spec">Industrial Fuel Oil</div>
             <div class="line"></div>
+            <div class="p-more">Details <span class="arrow">→</span></div>
           </article>
-          <article class="product">
+          <article class="product" data-info="m100" role="button" tabindex="0" aria-label="MAZUT M100 — view details">
             <span class="wm">04</span>
             <span class="tag">Heavy Fuel</span>
             <div class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5.5c0-1.4 3.1-2.5 7-2.5s7 1.1 7 2.5v13c0 1.4-3.1 2.5-7 2.5s-7-1.1-7-2.5v-13Z"/><path d="M5 5.5c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg></div>
             <h4>MAZUT M100</h4>
             <div class="spec">Heavy Fuel Oil</div>
             <div class="line"></div>
+            <div class="p-more">Details <span class="arrow">→</span></div>
           </article>
-          <article class="product">
+          <article class="product" data-info="lco" role="button" tabindex="0" aria-label="Light Cycle Oil — view details">
             <span class="wm">05</span>
             <span class="tag">Feedstock</span>
             <div class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.5 3h5M10.5 3v5.2L5 18a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5.5-9.8V3"/><path d="M7.5 14h9"/></svg></div>
             <h4>LIGHT CYCLE OIL</h4>
             <div class="spec">Petrochemical Feedstock</div>
             <div class="line"></div>
+            <div class="p-more">Details <span class="arrow">→</span></div>
           </article>
-          <article class="product">
+          <article class="product" data-info="crude" role="button" tabindex="0" aria-label="Crude Oil — view details">
             <span class="wm">06</span>
             <span class="tag">Crude</span>
             <div class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 21H5L12 3Z"/><path d="M8.8 13.5h6.4M10.2 9h3.6M12 3v18"/></svg></div>
             <h4>CRUDE OIL</h4>
             <div class="spec">Offshore Grades</div>
             <div class="line"></div>
+            <div class="p-more">Details <span class="arrow">→</span></div>
           </article>
-          <article class="product">
+          <article class="product" data-info="lpg" role="button" tabindex="0" aria-label="LPG — view details">
             <span class="wm">07</span>
             <span class="tag">Gas</span>
             <div class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="15" rx="4"/><path d="M10 6V4h4v2"/><path d="M6 12.5h12"/></svg></div>
             <h4>LPG</h4>
             <div class="spec">Liquefied Petroleum Gas</div>
             <div class="line"></div>
+            <div class="p-more">Details <span class="arrow">→</span></div>
           </article>
-          <article class="product">
+          <article class="product" data-info="lng" role="button" tabindex="0" aria-label="LNG — view details">
             <span class="wm">08</span>
             <span class="tag">Gas</span>
             <div class="p-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/><circle cx="12" cy="12" r="1.6"/></svg></div>
             <h4>LNG</h4>
             <div class="spec">Liquefied Natural Gas</div>
             <div class="line"></div>
+            <div class="p-more">Details <span class="arrow">→</span></div>
           </article>
         </div>
         <button class="p-arrow next" id="pNext" aria-label="Next products">
@@ -1589,6 +1643,31 @@
 <button id="toTop" aria-label="Back to top">
   <svg viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>
 </button>
+
+<!-- TOPIC INFO MODAL -->
+<div class="info-modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="imTitle" aria-hidden="true">
+  <div class="im-backdrop" data-im-close></div>
+  <div class="im-panel" role="document">
+    <span class="im-corner tl" aria-hidden="true"></span>
+    <span class="im-corner br" aria-hidden="true"></span>
+    <button class="im-close" id="imClose" type="button" data-im-close aria-label="Close details">
+      <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="im-scroll" id="imScroll">
+      <div class="im-kicker"><i aria-hidden="true"></i><span id="imKicker"></span></div>
+      <h3 class="im-title" id="imTitle"></h3>
+      <div class="im-sub" id="imSub"></div>
+      <p class="im-lead" id="imLead"></p>
+      <div class="im-points" id="imPoints"></div>
+      <p class="im-note" id="imNote"></p>
+      <div class="im-actions">
+        <a class="btn btn-gold" id="imEmail" href="mailto:info@deepsunoil.com">Request Details by Email</a>
+        <a class="btn btn-ghost" id="imContact" href="#contact">Contact the House</a>
+      </div>
+      <div class="im-foot">Deep Sun Oil Products Trading L.L.C. — Deira, Dubai, U.A.E.</div>
+    </div>
+  </div>
+</div>
 
 <script>
 function googleTranslateElementInit() {
@@ -2231,6 +2310,240 @@ function googleTranslateElementInit() {
     window.addEventListener('scroll', bandOnScroll, { passive: true });
     window.addEventListener('resize', bandOnScroll);
     bandUpd();
+  }
+
+  /* ---------- TOPIC INFO MODAL ---------- */
+  var INFO = {
+    refined: {
+      kicker: 'Service 01 — Refined Products',
+      title: 'Refined Oil Products Trading',
+      sub: 'Aviation · Diesel · Fuel Oil · Gas',
+      lead: 'We source and trade premium refined oil products through a reliable global network — ensuring quality, consistency, and seamless commercial execution for our distinguished partners.',
+      points: [
+        ['Portfolio', 'Jet A-1 · EN590 10PPM diesel · D6 Virgin fuel oil · Mazut M100 · Light Cycle Oil · LPG & LNG on request.'],
+        ['How we work', 'Vetted supply channels and counterparties. Independent inspection at load port by SGS, Intertek or equivalent.'],
+        ['Commercial terms', 'FOB, CIF or DES · spot, term or trial cargoes · pricing benchmarked to Platts and international indices.'],
+        ['Documentation', 'Bill of Lading, Certificate of Origin, Certificate of Quality & Quantity, and the full transaction set.']
+      ],
+      note: 'All specifications, quantities, delivery windows and commercial terms are confirmed per transaction and subject to contract.',
+      subject: 'Refined Oil Products Trading — Request Details'
+    },
+    offshore: {
+      kicker: 'Service 02 — Offshore Crude',
+      title: 'Offshore Crude Oil Trading',
+      sub: 'Light · Medium · Heavy Streams',
+      lead: 'Our offshore crude oil operations are managed with strategic precision — connecting international supply and demand through trusted channels and deep market knowledge.',
+      points: [
+        ['Grades', 'Light, medium and heavy crude streams — sweet and sour, matched to your refinery configuration.'],
+        ['Execution', 'Laycan scheduling, vessel coordination, independent inspection at load port and tank-to-tank support.'],
+        ['Commercial terms', 'FOB, CIF or DES · spot and term cargoes · differentials referenced to Dated Brent.'],
+        ['Compliance', 'KYC and due diligence on every counterparty. Sanctions-screened, transparent channels only.']
+      ],
+      note: 'All specifications, quantities, delivery windows and commercial terms are confirmed per transaction and subject to contract.',
+      subject: 'Offshore Crude Oil Trading — Request Details'
+    },
+    jet: {
+      kicker: 'Product 01 — Aviation',
+      title: 'JET A-1',
+      sub: 'Aviation Turbine Fuel',
+      lead: 'The international reference grade for aviation turbine fuel — dependable in every climate and trusted by commercial and private operators worldwide.',
+      points: [
+        ['Specification', 'Def Stan 91-091 / ASTM D1655 · sulphur max 0.30% m/m · flash point 38 °C min · freeze point −47 °C max.'],
+        ['Applications', 'Commercial aviation, cargo airlines, private jets and airport refuelling networks.'],
+        ['Supply & delivery', 'Bulk cargoes, barge or vessel loads. FOB, CIF and DES terms available.'],
+        ['Inspection', 'Independent quality and quantity certification at load port — SGS, Intertek or equivalent.']
+      ],
+      note: 'Specifications shown are indicative. Final quality, quantity and terms are confirmed per transaction and subject to contract.',
+      subject: 'JET A-1 — Request Details'
+    },
+    en590: {
+      kicker: 'Product 02 — Diesel',
+      title: 'EN590 10PPM',
+      sub: 'Ultra-Low Sulphur Diesel',
+      lead: 'Clean, high-cetane diesel that meets European and international emission standards — the workhorse of modern road, industrial and marine power.',
+      points: [
+        ['Specification', 'EN 590:2013 · sulphur max 10 mg/kg (10 PPM) · cetane index 46 min · density 820–845 kg/m³.'],
+        ['Applications', 'Road transport, construction, mining, power generation and marine fuel blending.'],
+        ['Supply & delivery', 'Cargo, barge and tank loads. FOB, CIF and DES terms, spot or term contracts.'],
+        ['Inspection', 'Independent inspection and certified laboratory analysis at load port.']
+      ],
+      note: 'Specifications shown are indicative. Final quality, quantity and terms are confirmed per transaction and subject to contract.',
+      subject: 'EN590 10PPM — Request Details'
+    },
+    d6: {
+      kicker: 'Product 03 — Fuel Oil',
+      title: 'D6 VIRGIN',
+      sub: 'Industrial Fuel Oil',
+      lead: 'A high-grade residual fuel oil with low sulphur and a balanced heating profile — suited to demanding industrial and marine power.',
+      points: [
+        ['Specification', 'Virgin grade · gravity approximately 30 API · sulphur around 0.5% typical.'],
+        ['Applications', 'Power plants, industrial furnaces, kilns and bunkering.'],
+        ['Supply & delivery', 'Tanker, barge or tank-to-tank delivery. FOB and CIF terms.'],
+        ['Inspection', 'Independent quality and quantity certification at load port.']
+      ],
+      note: 'Specifications shown are indicative. Final quality, quantity and terms are confirmed per transaction and subject to contract.',
+      subject: 'D6 VIRGIN Fuel Oil — Request Details'
+    },
+    m100: {
+      kicker: 'Product 04 — Heavy Fuel',
+      title: 'MAZUT M100',
+      sub: 'Heavy Fuel Oil',
+      lead: 'GOST 10585-99 heavy fuel oil with a dense energy profile — a long-standing choice for power generation and heavy industry.',
+      points: [
+        ['Specification', 'M100 grade · sulphur approximately 1.0–1.5% typical · viscosity and density to GOST 10585-99.'],
+        ['Applications', 'Power stations, industrial boilers, cement and steel production, refinery feed.'],
+        ['Supply & delivery', 'Vessel or tank-to-tank delivery. FOB, CIF and DES terms.'],
+        ['Inspection', 'Independent inspection at load port with full certificates of quality and quantity.']
+      ],
+      note: 'Specifications shown are indicative. Final quality, quantity and terms are confirmed per transaction and subject to contract.',
+      subject: 'MAZUT M100 — Request Details'
+    },
+    lco: {
+      kicker: 'Product 05 — Feedstock',
+      title: 'LIGHT CYCLE OIL',
+      sub: 'Petrochemical Feedstock',
+      lead: 'A versatile feedstock and blending stream from fluid catalytic cracking — valued by petrochemical producers and fuel blenders alike.',
+      points: [
+        ['Specification', 'Low sulphur LCO available · aromatics-rich stream · density and distillation to buyer requirement.'],
+        ['Applications', 'Petrochemical feedstock, diesel blending and carbon black production.'],
+        ['Supply & delivery', 'Cargo and barge lots. FOB, CIF and DES terms.'],
+        ['Inspection', 'Independent laboratory analysis and quantity survey at load port.']
+      ],
+      note: 'Specifications shown are indicative. Final quality, quantity and terms are confirmed per transaction and subject to contract.',
+      subject: 'Light Cycle Oil — Request Details'
+    },
+    crude: {
+      kicker: 'Product 06 — Crude',
+      title: 'CRUDE OIL',
+      sub: 'Offshore Grades',
+      lead: 'Offshore crude streams sourced through vetted producers and loading points — connecting international supply with refinery demand.',
+      points: [
+        ['Grades', 'Light, medium and heavy streams — sweet and sour, matched to your refining configuration.'],
+        ['Commercial terms', 'FOB, CIF or DES · spot and term cargoes · differentials referenced to Dated Brent.'],
+        ['Execution', 'Laycan scheduling, vessel coordination and tank-to-tank support.'],
+        ['Inspection', 'Independent inspection and certification at load port — SGS, Intertek or equivalent.']
+      ],
+      note: 'Specifications shown are indicative. Final quality, quantity and terms are confirmed per transaction and subject to contract.',
+      subject: 'Crude Oil — Request Details'
+    },
+    lpg: {
+      kicker: 'Product 07 — Gas',
+      title: 'LPG',
+      sub: 'Liquefied Petroleum Gas',
+      lead: 'Propane, butane or a commercial mix — clean-burning energy for homes, industry and petrochemicals, delivered under pressure in purpose-built vessels.',
+      points: [
+        ['Specification', 'Commercial propane, butane or propane–butane mix (e.g. 50/50) to buyer requirement.'],
+        ['Applications', 'Household and industrial heating, cooking, autogas and petrochemical feedstock.'],
+        ['Supply & delivery', 'Pressurised vessels, barges and cylinder-filling streams. FOB and CIF terms.'],
+        ['Inspection', 'Independent quality and quantity certification at load port.']
+      ],
+      note: 'Specifications shown are indicative. Final quality, quantity and terms are confirmed per transaction and subject to contract.',
+      subject: 'LPG — Request Details'
+    },
+    lng: {
+      kicker: 'Product 08 — Gas',
+      title: 'LNG',
+      sub: 'Liquefied Natural Gas',
+      lead: 'Methane-rich liquefied natural gas for clean-burning power and industrial demand — the bridge fuel of the energy transition.',
+      points: [
+        ['Specification', 'Pipeline-grade LNG · methane-rich · delivered in cryogenic carriers or ISO tanks.'],
+        ['Applications', 'Power generation, gas utilities, industrial heat and clean marine fuel.'],
+        ['Supply & delivery', 'Spot cargoes and term contracts. FOB, DES and reload options.'],
+        ['Inspection', 'Independent energy measurement and certification at load and discharge ports.']
+      ],
+      note: 'Specifications shown are indicative. Final quality, quantity and terms are confirmed per transaction and subject to contract.',
+      subject: 'LNG — Request Details'
+    }
+  };
+
+  var infoModal = document.getElementById('infoModal');
+  if (infoModal) {
+    var imScroll = document.getElementById('imScroll');
+    var imKicker = document.getElementById('imKicker');
+    var imTitle = document.getElementById('imTitle');
+    var imSub = document.getElementById('imSub');
+    var imLead = document.getElementById('imLead');
+    var imPoints = document.getElementById('imPoints');
+    var imNote = document.getElementById('imNote');
+    var imEmail = document.getElementById('imEmail');
+    var imClose = document.getElementById('imClose');
+    var imContact = document.getElementById('imContact');
+    var imLastFocus = null;
+
+    var closeInfo = function(){
+      if (!infoModal.classList.contains('open')) return;
+      infoModal.classList.remove('open');
+      infoModal.setAttribute('aria-hidden', 'true');
+      var mm = document.getElementById('mobileMenu');
+      if (!mm || !mm.classList.contains('open')) document.body.style.overflow = '';
+      if (imLastFocus && imLastFocus.focus) { try { imLastFocus.focus(); } catch (e) {} }
+    };
+
+    var openInfo = function(key){
+      var d = INFO[key];
+      if (!d) return;
+      imKicker.textContent = d.kicker || '';
+      imTitle.textContent = d.title || '';
+      imSub.textContent = d.sub || '';
+      imSub.style.display = d.sub ? '' : 'none';
+      imLead.textContent = d.lead || '';
+      imPoints.innerHTML = '';
+      (d.points || []).forEach(function(p){
+        var cell = document.createElement('div');
+        cell.className = 'im-point';
+        var b = document.createElement('b'); b.textContent = p[0];
+        var s = document.createElement('span'); s.textContent = p[1];
+        cell.appendChild(b); cell.appendChild(s);
+        imPoints.appendChild(cell);
+      });
+      imNote.textContent = d.note || '';
+      imNote.style.display = d.note ? '' : 'none';
+      if (imEmail) imEmail.href = 'mailto:info@deepsunoil.com?subject=' + encodeURIComponent(d.subject || d.title);
+      imLastFocus = document.activeElement;
+      infoModal.classList.add('open');
+      infoModal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (imScroll) imScroll.scrollTop = 0;
+      if (imClose) setTimeout(function(){ try { imClose.focus(); } catch (e) {} }, 80);
+    };
+
+    infoModal.querySelectorAll('[data-im-close]').forEach(function(el){
+      el.addEventListener('click', closeInfo);
+    });
+    document.addEventListener('keydown', function(e){
+      if (!infoModal.classList.contains('open')) return;
+      if (e.key === 'Escape') { closeInfo(); return; }
+      if (e.key === 'Tab') {
+        var f = infoModal.querySelectorAll('button, a[href], [tabindex]:not([tabindex="-1"])');
+        if (!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    document.querySelectorAll('[data-info]').forEach(function(el){
+      el.addEventListener('click', function(e){
+        var key = el.getAttribute('data-info');
+        if (!INFO[key]) return;
+        e.preventDefault();
+        openInfo(key);
+      });
+      if (el.tagName !== 'A' && el.tagName !== 'BUTTON') {
+        el.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openInfo(el.getAttribute('data-info'));
+          }
+        });
+      }
+    });
+
+    if (imContact) {
+      imContact.addEventListener('click', function(){
+        closeInfo();
+      });
+    }
   }
 
 })();
