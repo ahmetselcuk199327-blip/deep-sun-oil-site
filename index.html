@@ -211,6 +211,10 @@
   html[dir="rtl"] .footer-grid{text-align:right}
   html[dir="rtl"] .slide-content::before{left:auto;right:-6%;background:radial-gradient(ellipse at 76% 50%,rgba(3,5,9,.40) 0%,rgba(3,5,9,.15) 46%,transparent 74%)}
   html[dir="rtl"] .nav-inner{direction:rtl}
+  /* header logo always stays in the TOP-RIGHT corner (also in RTL/Arabic) */
+  html[dir="rtl"] .brand{order:-3}
+  html[dir="rtl"] .burger{order:-2}
+  html[dir="rtl"] .lang-wrap{order:-1}
 
   /* HERO SLIDER */
   .hero{position:relative;min-height:100svh;overflow:hidden;isolation:isolate;display:flex;align-items:center}
@@ -885,9 +889,14 @@
 
 <header class="nav" id="nav">
   <div class="container nav-inner">
-    <a class="brand brand--logo notranslate" translate="no" lang="en" href="#home" aria-label="Deep Sun Oil — Home">
-      <img class="brand-logo" src="images/logo-deepsun.png" alt="DEEP SUN OIL — Products Trading L.L.C." width="2040" height="344">
-    </a>
+    <nav class="menu" aria-label="Primary">
+      <a href="#about">The House</a>
+      <a href="#services">Services</a>
+      <a href="#products">Portfolio</a>
+      <a href="#world">Our World</a>
+      <a href="#vip">VIP</a>
+      <a href="#contact" class="nav-cta">VIP Desk</a>
+    </nav>
     <div class="lang-wrap" aria-label="Language">
       <span class="lang-label">Language</span>
       <select class="lang-select notranslate" id="langSelect" translate="no">
@@ -900,14 +909,9 @@
       </select>
     </div>
     <button class="burger" id="burgerBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
-    <nav class="menu" aria-label="Primary">
-      <a href="#about">The House</a>
-      <a href="#services">Services</a>
-      <a href="#products">Portfolio</a>
-      <a href="#world">Our World</a>
-      <a href="#vip">VIP</a>
-      <a href="#contact" class="nav-cta">VIP Desk</a>
-    </nav>
+    <a class="brand brand--logo notranslate" translate="no" lang="en" href="#home" aria-label="Deep Sun Oil — Home">
+      <img class="brand-logo" src="images/logo-deepsun.png" alt="DEEP SUN OIL — Products Trading L.L.C." width="2040" height="344">
+    </a>
   </div>
 </header>
 
