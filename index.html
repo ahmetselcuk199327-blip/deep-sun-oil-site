@@ -1770,6 +1770,38 @@ function googleTranslateElementInit() {
 (function(){
   "use strict";
 
+  /* ---------- BRAND LOCK: the company name always stays in English ---------- */
+  var BRAND_TITLE = document.title || '';
+  if (!/^DEEP SUN OIL/.test(BRAND_TITLE)) BRAND_TITLE = 'DEEP SUN OIL PRODUCTS TRADING L.L.C. — Refined Energy, Golden Standards';
+  (function(){
+    var lockTitle = function(){
+      if (document.title !== BRAND_TITLE) {
+        try { document.title = BRAND_TITLE; } catch (e) {}
+      }
+    };
+    var tEl = document.querySelector('title');
+    var attach = function(el){
+      if (!el || !window.MutationObserver) return;
+      new MutationObserver(lockTitle).observe(el, { childList: true, characterData: true, subtree: true });
+    };
+    attach(tEl);
+    if (document.head && window.MutationObserver) {
+      new MutationObserver(function(){
+        var cur = document.querySelector('title');
+        if (cur && cur !== tEl) { tEl = cur; attach(cur); }
+        lockTitle();
+      }).observe(document.head, { childList: true });
+    }
+    document.addEventListener('DOMContentLoaded', lockTitle);
+    window.addEventListener('load', function(){
+      lockTitle();
+      setTimeout(lockTitle, 700);
+      setTimeout(lockTitle, 2500);
+      setTimeout(lockTitle, 6000);
+    });
+    lockTitle();
+  })();
+
   /* Preloader */
   window.addEventListener('load', function(){
     var pre = document.getElementById('preloader');
