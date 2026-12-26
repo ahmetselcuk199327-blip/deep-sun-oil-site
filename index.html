@@ -163,17 +163,14 @@
   .emblem::before{content:"";position:absolute;inset:0;border:1px solid rgba(201,162,75,.65);transform:rotate(45deg);background:linear-gradient(145deg,rgba(201,162,75,.16),rgba(201,162,75,.01));transition:transform .8s var(--ease)}
   .brand:hover .emblem::before{transform:rotate(135deg)}
   .emblem svg{position:absolute;inset:0;margin:auto;width:26px;height:26px;stroke:var(--gold-2);fill:none;stroke-width:1.4}
-  .brand-name{font-family:'Cinzel',serif;font-size:1.4rem;font-weight:600;letter-spacing:.1em;line-height:1}
-  .brand-name span{color:var(--gold-2)}
-  .brand-sub{margin-top:6px;font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(246,241,228,.55)}
   /* TRANSPARENT WORDMARK LOGO (DEEP SUN OIL) */
   .brand--logo{flex-direction:column;align-items:flex-start;gap:0}
   .brand-logo{height:46px;width:auto;filter:drop-shadow(0 2px 12px rgba(201,162,75,.16));transition:filter .45s var(--ease)}
   .brand--logo:hover .brand-logo{filter:drop-shadow(0 0 18px rgba(232,205,133,.42))}
-  .footer .brand-logo{width:min(400px,100%);height:auto}
-  .pre-logo{width:min(420px,80vw);height:auto;margin:0 auto}
+  .footer .brand-logo{width:min(420px,100%);height:auto}
+  .pre-logo{width:min(440px,84vw);height:auto;margin:0 auto}
   .mm-brand--logo{flex:1;min-width:0;display:flex;align-items:center}
-  .mm-logo{width:210px;max-width:100%;height:auto}
+  .mm-logo{width:220px;max-width:100%;height:auto}
   .menu{display:flex;align-items:center;gap:38px;font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
   .menu a{position:relative;padding:6px 0;color:rgba(246,241,228,.78);transition:color .3s}
   .menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .45s var(--ease)}
@@ -708,7 +705,7 @@
     .lang-wrap{margin-left:auto;margin-right:0}
   }
   @media (max-width:640px){
-    .brand-logo{height:clamp(26px,7.4vw,38px)}
+    .brand-logo{height:clamp(24px,7.4vw,38px)}
   }
   @media (max-width:1080px){
     .menu{display:none}
@@ -765,8 +762,6 @@
     .step{padding:0}
     .quote{padding:90px 0}
     .footer-bottom{flex-direction:column;align-items:flex-start}
-    .brand-name{font-size:1.15rem}
-    .brand-sub{letter-spacing:.24em;font-size:.55rem}
     .emblem{width:46px;height:46px;flex:0 0 46px}
     .hero-arrow{width:44px;height:44px}
     .hero-dots{gap:8px}
@@ -795,8 +790,6 @@
     .container{width:calc(100% - 32px)}
     .nav{padding:18px 0}
     .nav.scrolled{padding:12px 0}
-    .brand-name{font-size:1.02rem}
-    .brand-sub{font-size:.5rem;letter-spacing:.2em}
     .lang-select{padding:11px 32px 11px 12px;font-size:.62rem;min-height:42px}
     .nav-inner{gap:12px}
     .hero h1{font-size:clamp(1.95rem,9vw,2.6rem)}
@@ -808,10 +801,8 @@
     .eyebrow{font-size:.62rem;letter-spacing:.28em}
   }
   @media (max-width:420px){
-    .brand-sub{display:none}
     .emblem{width:38px;height:38px;flex-basis:38px}
     .brand{gap:8px}
-    .brand-name{font-size:.92rem;letter-spacing:.04em;white-space:nowrap}
     .burger{width:42px;height:42px;flex-basis:42px;margin-left:6px}
     .lang-select{padding:10px 24px 10px 9px;min-height:42px}
     .nav-inner{gap:8px}
@@ -886,7 +877,7 @@
 <div id="preloader">
   <div class="pre-inner">
     <div class="pre-diamond"></div>
-    <div class="pre-name pre-logo-wrap notranslate" translate="no" lang="en"><img class="pre-logo" src="images/logo-deepsun.png" alt="DEEP SUN OIL" width="1729" height="344"></div>
+    <div class="pre-name pre-logo-wrap notranslate" translate="no" lang="en"><img class="pre-logo" src="images/logo-deepsun.png" alt="DEEP SUN OIL" width="2057" height="324"></div>
     <div class="pre-line"></div>
     <div class="pre-credit notranslate" translate="no" lang="en">A <b>HANSOFT</b> Design</div>
   </div>
@@ -895,8 +886,7 @@
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a class="brand brand--logo notranslate" translate="no" lang="en" href="#home" aria-label="Deep Sun Oil — Home">
-      <img class="brand-logo" src="images/logo-deepsun.png" alt="DEEP SUN OIL — Products Trading L.L.C." width="1729" height="344">
-      <span class="brand-sub">Products Trading L.L.C.</span>
+      <img class="brand-logo" src="images/logo-deepsun.png" alt="DEEP SUN OIL — Products Trading L.L.C." width="2057" height="324">
     </a>
     <div class="lang-wrap" aria-label="Language">
       <span class="lang-label">Language</span>
@@ -924,7 +914,7 @@
 <div class="mm-backdrop" id="mmBackdrop"></div>
 <aside class="mobile-menu" id="mobileMenu" aria-hidden="true" aria-label="Mobile navigation">
   <div class="mm-head">
-    <span class="mm-brand mm-brand--logo notranslate" translate="no" lang="en"><img class="mm-logo" src="images/logo-deepsun.png" alt="DEEP SUN OIL" width="1729" height="344"></span>
+    <span class="mm-brand mm-brand--logo notranslate" translate="no" lang="en"><img class="mm-logo" src="images/logo-deepsun.png" alt="DEEP SUN OIL" width="2057" height="324"></span>
     <button class="mm-close" id="mmClose" aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <nav>
@@ -1572,8 +1562,7 @@
     <div class="footer-grid">
       <div class="reveal">
         <a class="brand brand--logo notranslate" translate="no" lang="en" href="#home" aria-label="Deep Sun Oil — Home">
-          <img class="brand-logo" src="images/logo-deepsun.png" alt="DEEP SUN OIL — Products Trading L.L.C." width="1729" height="344">
-          <span class="brand-sub">Products Trading L.L.C.</span>
+          <img class="brand-logo" src="images/logo-deepsun.png" alt="DEEP SUN OIL — Products Trading L.L.C." width="2057" height="324">
         </a>
         <p class="footer-about">A Dubai-based energy trading house specializing in refined oil products and offshore crude oil trading — delivering excellence through trusted global partnerships, with a private desk serving distinguished principals in Dubai, Doha, Riyadh and across the Gulf.</p>
         <div class="footer-seal" aria-hidden="true">
